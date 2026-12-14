@@ -2,7 +2,7 @@
 /**
  * state.js
  * Manages application state, transactions, budgets, and filters.
- * Transactions and budgets are stored in PostgreSQL through FastAPI.
+ * Transactions and budgets are stored in MySQL through FastAPI.
  */
 (function (RupeeFlow) {
   'use strict';
@@ -70,7 +70,7 @@
     };
   }
 
-  // Load transactions and budgets from PostgreSQL.
+  // Load transactions and budgets from MySQL.
   async function initState() {
     try {
       const [transactionResponse, budgetResponse] = await Promise.all([
@@ -241,7 +241,7 @@
     return copy;
   }
 
-  // Save monthly budget to PostgreSQL.
+  // Save monthly budget to MySQL.
   async function setMonthlyBudget(monthKey, amount, options = {}) {
     const validation = validateBudgetInput(monthKey, amount, options);
 
@@ -281,7 +281,7 @@
     }
   }
 
-  // Save category budget to PostgreSQL.
+  // Save category budget to MySQL.
   async function setCategoryBudget(monthKey, category, amount, options = {}) {
     const validation = validateBudgetInput(monthKey, amount, options);
     const errors = [...validation.errors];
@@ -329,7 +329,7 @@
     }
   }
 
-  // Delete monthly budget from PostgreSQL.
+  // Delete monthly budget from MySQL.
   async function deleteMonthlyBudget(monthKey) {
     return {
       success: false,
@@ -357,7 +357,7 @@
     }
   }
 
-  // Delete category budget from PostgreSQL.
+  // Delete category budget from MySQL.
   async function deleteCategoryBudget(monthKey, category) {
     if (!isValidMonthKey(monthKey) || !state.budgets[monthKey]) {
       return { success: false };
@@ -452,7 +452,7 @@
   }
 
   function resetState() {
-    // Reset only in-memory state. Do not delete PostgreSQL data.
+    // Reset only in-memory state. Do not delete MySQL data.
     state.transactions = [];
     state.budgets = {};
     state.filters = { ...DEFAULT_FILTERS };
