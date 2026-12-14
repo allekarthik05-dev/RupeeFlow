@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | RupeeFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 16px;
+            font-family: 'Inter', sans-serif;
+            color: #f5f3ff;
+            background: #090b18;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            background: #121529;
+            border: 1px solid #282d49;
+            border-radius: 20px;
+            box-shadow: 0 25px 80px #0006;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            display: inline-flex;
+            width: 52px;
+            height: 52px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .logo h1 {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo h1 span {
+            color: #a78bfa;
+        }
+
+        .subtitle {
+            color: #9298b4;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #9298b4;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #303652;
+            border-radius: 10px;
+            background: #0c1021;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px #8b5cf622;
+        }
+
+        input::placeholder {
+            color: #656d8a;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            background: linear-gradient(100deg, #8b5cf6, #6366f1);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 23px;
+            color: #9298b4;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #a78bfa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <h1>Rupee<span>Flow</span></h1>
+            <p class="subtitle">Take control of your money.</p>
+        </div>
+
+        <h2>Create your account</h2>
+        <p class="description">Start managing your finances smarter.</p>
+
+        <form id="signupForm">
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Create a password"
+                    autocomplete="new-password" minlength="8" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Enter password again"
+                    autocomplete="new-password" minlength="8" required>
+            </div>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="footer">
+            Already have an account?
+            <a href="login.html">Log in</a>
+        </p>
+
+    </main>
+
+    <script src="./auth.js"></script>
+
+    <script>
+        const signupForm = document.getElementById('signupForm');
+
+        signupForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+
+            const button = signupForm.querySelector('button');
+
+            button.disabled = true;
+            button.textContent = 'Creating account...';
+
+            try {
+                await window.RupeeFlowAuth.signup(
+                    fullName,
+                    email,
+                    password
+                );
+
+                alert('Account created successfully! Please log in.');
+                window.location.href = 'login.html';
+
+            } catch (error) {
+                alert(error.message);
+
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Create Account';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
