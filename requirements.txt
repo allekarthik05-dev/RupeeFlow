@@ -1,0 +1,10 @@
+
+fastapi==0.166.0
+uvicorn==0.56.0
+SQLAlchemy==2.1.10
+pg8000==1.31.8
+python-dotenv==1.2.4
+python-jose==3.5.0
+passlib==1.9.6
+bcrypt==5.1.0
+cryptography==51.0.1
